@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever Valentine 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #c8415a;
+            --gold: #d4a853;
+            --gold-light: #f0c97a;
+            --cream: #fdf6ec;
+            --deep: #1a0a12;
+            --wine: #4a0e20;
+            --blush: #f5c2cb;
+            --glass: rgba(255,255,255,0.04);
+            --glass-border: rgba(212,168,83,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: radial-gradient(ellipse at 20% 50%, #2d0818 0%, #0d0308 60%, #1a0a12 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--cream);
+        }
+
+        /* ── Starfield ── */
+        #stars {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: twinkle var(--d) infinite ease-in-out var(--delay);
+        }
+        @keyframes twinkle {
+            0%,100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.4); }
+        }
+
+        /* ── Floating petals ── */
+        .petal {
+            position: fixed;
+            font-size: 1.2rem;
+            animation: petalFall var(--d) linear infinite var(--delay);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+        }
+        @keyframes petalFall {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(540deg) translateX(40px); opacity: 0; }
+        }
+
+        /* ── Screens ── */
+        .screen {
+            display: none;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 620px;
+            padding: 20px;
+            animation: screenIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ── Card ── */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem 2.8rem;
+            width: 100%;
+            text-align: center;
+            box-shadow:
+                0 0 0 1px rgba(212,168,83,0.08),
+                0 25px 60px rgba(0,0,0,0.6),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(212,168,83,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ── Corner ornaments ── */
+        .card::after {
+            content: '❧';
+            position: absolute;
+            top: 12px; right: 18px;
+            font-size: 1.4rem;
+            color: var(--gold);
+            opacity: 0.4;
+        }
+
+        /* ── Typography ── */
+        .title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            color: var(--gold-light);
+            text-shadow: 0 0 30px rgba(212,168,83,0.5);
+            margin-bottom: 0.3rem;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--blush);
+            opacity: 0.8;
+            margin-bottom: 1.6rem;
+        }
+
+        .divider {
+            display: flex; align-items: center; gap: 12px;
+            margin: 1rem 0 1.5rem;
+            color: var(--gold); opacity: 0.5; font-size: 0.8rem;
+            letter-spacing: 0.2em;
+        }
+        .divider::before, .divider::after {
+            content: ''; flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(253,246,236,0.85);
+            margin-bottom: 1.4rem;
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            padding: 13px 32px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #c8415a, #8b1a30);
+            color: var(--cream);
+            box-shadow: 0 4px 20px rgba(200,65,90,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            border-radius: inherit;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(200,65,90,0.6), inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4a853, #a07830);
+            box-shadow: 0 4px 20px rgba(212,168,83,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+        .btn-gold:hover {
+            box-shadow: 0 8px 30px rgba(212,168,83,0.55), inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        /* ── Gallery ── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+        .photo-card {
+            background: white;
+            padding: 8px 8px 22px;
+            border-radius: 3px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transform: rotate(-2.5deg);
+            transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s;
+            position: relative;
+        }
+        .photo-card:nth-child(even) { transform: rotate(2deg); }
+        .photo-card:hover {
+            transform: scale(1.07) rotate(0deg) !important;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+        .photo-card img {
+            width: 100%; height: 115px;
+            object-fit: cover; border-radius: 1px;
+            display: block;
+        }
+        .photo-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.75rem;
+            color: #555;
+            text-align: center;
+            margin-top: 6px;
+            line-height: 1.3;
+        }
+
+        /* ── Pride Banner ── */
+        .pride-banner {
+            background: linear-gradient(135deg, rgba(212,168,83,0.12), rgba(200,65,90,0.1));
+            border: 1px solid rgba(212,168,83,0.3);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .pride-banner::before {
+            content: '🏆';
+            position: absolute; right: 15px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem; opacity: 0.3;
+        }
+        .pride-banner p {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--gold-light);
+            text-align: left;
+        }
+        .pride-tag {
+            display: inline-block;
+            background: rgba(212,168,83,0.15);
+            border: 1px solid rgba(212,168,83,0.35);
+            color: var(--gold-light);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ── Letter ── */
+        .letter-wrap {
+            background: rgba(253,246,236,0.93);
+            border-radius: 8px;
+            padding: 2rem 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(212,168,83,0.2);
+            position: relative;
+            text-align: left;
+            min-height: 220px;
+        }
+        .letter-wrap::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose));
+            border-radius: 8px 8px 0 0;
+        }
+        #typewriter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            color: #2a0d14;
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+        .cursor-blink::after {
+            content: '|';
+            animation: blink 0.9s infinite;
+            color: var(--rose);
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ── Proposal ── */
+        .proposal-area {
+            position: relative;
+            min-height: 90px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        #noBtn {
+            background: linear-gradient(135deg, #3a3a3a, #222);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        /* ── Celebration ── */
+        .celebration-gif {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 0 30px rgba(212,168,83,0.3);
+        }
+        .heart-burst {
+            font-size: 2.5rem;
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ── Modal ── */
+        .photo-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            justify-content: center; align-items: center;
+        }
+        .photo-modal.active { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-inner {
+            position: relative; max-width: 90%; max-height: 90%;
+            text-align: center;
+        }
+        .modal-inner img {
+            max-width: 100%; max-height: 78vh;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(212,168,83,0.3);
+        }
+        .modal-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+        .close-modal {
+            position: absolute; top: -44px; right: 0;
+            color: white; font-size: 2.2rem;
+            background: none; border: none;
+            cursor: pointer; opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .close-modal:hover { opacity: 1; }
+
+        /* ── Music ── */
+        .music-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 48px; height: 48px;
+            background: rgba(212,168,83,0.12);
+            border: 1px solid rgba(212,168,83,0.3);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 100; font-size: 20px;
+            transition: all 0.3s;
+        }
+        .music-btn:hover {
+            background: rgba(212,168,83,0.25);
+            transform: scale(1.1);
+        }
+
+        /* ── Step indicators ── */
+        .steps {
+            display: flex; gap: 8px;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+        .step-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: rgba(212,168,83,0.25);
+            border: 1px solid rgba(212,168,83,0.4);
+            transition: all 0.3s;
+        }
+        .step-dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(212,168,83,0.6);
+            transform: scale(1.3);
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 1.8rem 1.4rem; }
+            .title { font-size: 1.2rem; }
+            .photo-card img { height: 85px; }
+            .letter-wrap { padding: 1.4rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- ── Screen 1: Intro ── -->
+<div class="screen active" id="screen-intro">
+    <div class="card">
+        <div class="steps">
+            <div class="step-dot active"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+        </div>
+        <p style="font-size:2.5rem; margin-bottom:0.5rem;">💌</p>
+        <h1 class="title">For My Palablab</h1>
+        <div class="divider">✦ a love letter ✦</div>
+        <p>I have something special prepared for you, my love. Put on your earphones and let the music begin.</p>
+        <button class="btn btn-gold" onclick="nextScreen('screen-proud')">Begin ✨</button>
+    </div>
+</div>
+
+<!-- ── Screen 2: Proud of Her ── -->
+<div class="screen" id="screen-proud">
+    <div class="card">
+        <div class="steps">
+            <div class="step-dot"></div>
+            <div class="step-dot active"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+        </div>
+        <p style="font-size:2rem; margin-bottom:0.4rem;">🎓</p>
+        <h1 class="title">So Proud of You</h1>
+        <div class="subtitle">My Maestra, My Palablab</div>
+
+        <div class="pride-banner">
+            <span class="pride-tag">✦ Milestone ✦</span>
+            <p>"You walked into that classroom, and you absolutely nailed it, Demo Teaching done, and done beautifully. So proud of you My MiLuna"</p>
+        </div>
+
+        <p>Watching you prepare — the sleepless nights, the lesson plans, the rehearsals — I may not there watching you teach in front of the children but still I can feel how dedicated you are and how you love teaching those kids... I have never been more proud of anyone in my entire life.</p>
+
+        <p>You are not just my Palablab. You are a real teacher. And you are a real inspiration,. 🌸</p>
+
+        <button class="btn" onclick="nextScreen('screen-gallery')">See Our Memories →</button>
+    </div>
+</div>
+
+<!-- ── Screen 3: Gallery ── -->
+<div class="screen" id="screen-gallery">
+    <div class="card">
+        <div class="steps">
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot active"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+        </div>
+        <h1 class="title">Our Moments</h1>
+        <div class="subtitle">Every picture tells our story</div>
+        <div class="gallery-grid">
+            <div class="photo-card" onclick="openModal('5.jpg', 'Cuteey kaw ngadi Palaablab hehehe 🥺 Akin ka lang!')">
+                <img src="1.jpg" alt="Memory 1">
+                <div class="photo-label">Sooo Serios akoa Palaablaab 💍</div>
+            </div>
+            <div class="photo-card" onclick="openModal('2.jpg', 'My proud Maestra, forever beautiful 💖')">
+                <img src="2.jpg" alt="Memory 2">
+                <div class="photo-label">My MiLuuna 🌸</div>
+            </div>
+            <div class="photo-card" onclick="openModal('3.jpg', 'Sleep sah ang akoa Palablab hehehe Mwuaah mwuaah 😊')">
+                <img src="3.jpg" alt="Memory 3">
+                <div class="photo-label">My Maestra 🎓</div>
+            </div>
+            <div class="photo-card" onclick="openModal('4.jpg', 'Kyuutieeee bahalaa kaw mag reklamo sa mga Pics, I looveee all of it 🥺💕')">
+                <img src="4.jpg" alt="Memory 4">
+                <div class="photo-label">My Palablab 💕</div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="nextScreen('screen-letter')">Read My Letter →</button>
+    </div>
+</div>
+
+<!-- ── Screen 4: Letter ── -->
+<div class="screen" id="screen-letter">
+    <div class="card">
+        <div class="steps">
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot active"></div>
+            <div class="step-dot"></div>
+        </div>
+        <h1 class="title">From My Heart</h1>
+        <div class="divider">✦ just for you ✦</div>
+        <div class="letter-wrap">
+            <span id="typewriter-text"></span><span class="cursor-blink" id="cursor"></span>
+        </div>
+        <button class="btn" id="letter-next-btn" style="opacity:0; pointer-events:none;"
+            onclick="nextScreen('screen-proposal')">One Last Thing... 🌹</button>
+    </div>
+</div>
+
+<!-- ── Screen 5: Proposal ── -->
+<div class="screen" id="screen-proposal">
+    <div class="card">
+        <div class="steps">
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot active"></div>
+        </div>
+        <p style="font-size:2.2rem; margin-bottom:0.5rem;">🌹</p>
+        <h1 class="title">Will You Be Still be Mine?</h1>
+        <div class="subtitle">My Palablab, my number one enemy, my everything</div>
+        <p>You are the most hardworking, talented, and beautiful person I know. Being yours is my greatest blessing.</p>
+        <div class="proposal-area">
+            <button class="btn btn-gold" id="yesBtn" onclick="celebrate()">YES! 😍</button>
+            <button class="btn" id="noBtn" onmouseover="dodge(this)" ontouchstart="dodge(this)">No 😢</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── Screen 6: Celebration ── -->
+<div class="screen" id="screen-celebration">
+    <div class="card">
+        <p class="heart-burst">💖</p>
+        <h1 class="title" style="margin-top:0.5rem;">I Knew It!</h1>
+        <div class="subtitle">I looveee you My, Maestra 🎓💕</div>
+        <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
+             alt="Celebration" class="celebration-gif">
+        <p>I love you so much — for every lesson plan, every demo, every late night, and every moment you choose me. Can't wait for our date! 🥰</p>
+    </div>
+</div>
+
+<!-- ── Photo Modal ── -->
+<div class="photo-modal" id="photoModal">
+    <div class="modal-inner">
+        <button class="close-modal" onclick="closeModal()">×</button>
+        <img id="modalImg" src="" alt="">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+</div>
+
+<!-- ── Audio ── -->
+<audio id="bgMusic" loop>
+    <source src="Sagip (Live at The Cozy Cove) - Jan Roberts.mp3" type="audio/mp3">
+</audio>
+<div class="music-btn" onclick="toggleMusic()" title="Toggle Music">🎵</div>
+
+<script>
+/* ──────────────────────────────────────────
+   CONFIG
+────────────────────────────────────────── */
+const LETTER = `Dearest Palablab,
+
+I want you to know just how incredibly proud I am of you.
+
+Watching you prepare for your demo teaching — the late nights, the nerves, the determination and then hearing good news from your demonstration boost my excitement and how proud I am as your boyfriend, Our aways because we can't give time to each other but still chooses to stay in every difficult situation ... I had no words. Only tears of pride I was trying to hide. 🥺
+
+You were made for this. Teaching is not just something you do — it is who you are. And those students are so lucky to have you walk into their lives.
+
+Beyond all of that, you are still my Palablab. My number one enemy. The one who makes every ordinary day feel like something worth remembering.
+
+The chikas under the moonlight, the dramas we survived, the fights that always somehow brought us closer — I would choose all of it again, a thousand times over.
+
+But You know kinsa pa ang mas proud of you? You're mother cause I know she is. Kakapoy, ka drain nimo, and mga sadness na imoha na feel through this journey, she may not be there to comfort you, pero I know na she's so proud to have a daughter like you.
+
+So don't cry nah ha? Your mama loves you sooo muuch and I know na she is wishing you the best in your careeer and I'm also here to fully support and cheer for you my Love, Mwuaah mwuaah
+
+So, I have a very important question for you...`;
+
+/* ──────────────────────────────────────────
+   STARS
+────────────────────────────────────────── */
+(function createStars() {
+    const c = document.getElementById('stars');
+    for (let i = 0; i < 90; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 2.5 + 0.5;
+        s.style.cssText = `
+            width:${size}px; height:${size}px;
+            left:${Math.random()*100}vw; top:${Math.random()*100}vh;
+            --d:${Math.random()*4+2}s; --delay:${Math.random()*5}s;
+        `;
+        c.appendChild(s);
+    }
+})();
+
+/* ──────────────────────────────────────────
+   PETALS
+────────────────────────────────────────── */
+(function createPetals() {
+    const emojis = ['🌸','🌹','✨','💮','🌺','💫'];
+    for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        p.style.cssText = `
+            left:${Math.random()*100}vw;
+            --d:${Math.random()*10+8}s; --delay:${Math.random()*12}s;
+        `;
+        document.body.appendChild(p);
+    }
+})();
+
+/* ──────────────────────────────────────────
+   STEP DOTS
+────────────────────────────────────────── */
+const screenOrder = ['screen-intro','screen-proud','screen-gallery','screen-letter','screen-proposal','screen-celebration'];
+
+function updateDots(screenId) {
+    const idx = screenOrder.indexOf(screenId);
+    document.querySelectorAll('.steps').forEach(group => {
+        group.querySelectorAll('.step-dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === (idx > 0 ? idx - 1 : 0));
+        });
+    });
+}
+
+/* ──────────────────────────────────────────
+   NAVIGATION
+────────────────────────────────────────── */
+function nextScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(id);
+    target.classList.add('active');
+    if (id === 'screen-intro') playMusic();
+    if (id === 'screen-proud') playMusic();
+    if (id === 'screen-letter') typeText();
+}
+
+/* ──────────────────────────────────────────
+   MUSIC
+────────────────────────────────────────── */
+const music = document.getElementById('bgMusic');
+let playing = false;
+
+function toggleMusic() {
+    playing ? music.pause() : music.play();
+    playing = !playing;
+}
+function playMusic() {
+    if (!playing) {
+        music.play().then(() => playing = true).catch(() => {});
+    }
+}
+
+/* ──────────────────────────────────────────
+   TYPEWRITER
+────────────────────────────────────────── */
+let charIdx = 0;
+function typeText() {
+    const el = document.getElementById('typewriter-text');
+    const cur = document.getElementById('cursor');
+    el.innerHTML = ''; charIdx = 0;
+    function tick() {
+        if (charIdx < LETTER.length) {
+            const ch = LETTER[charIdx++];
+            el.innerHTML += ch === '\n' ? '<br>' : ch;
+            setTimeout(tick, ch === '\n' ? 120 : 38);
+        } else {
+            cur.style.display = 'none';
+            const btn = document.getElementById('letter-next-btn');
+            btn.style.opacity = '1';
+            btn.style.pointerEvents = 'auto';
+            btn.style.animation = 'screenIn 0.6s ease';
+        }
+    }
+    tick();
+}
+
+/* ──────────────────────────────────────────
+   NO BUTTON DODGE
+────────────────────────────────────────── */
+let dodgeCount = 0;
+const phrases = ["No 😢","Are you sure?","Really?","Think again!","Don't! 💔","Please? 🥺","Last chance!","You can't!","But I love you ❤️","Pretty please? 🍪"];
+function dodge(btn) {
+    const x = Math.random() * (window.innerWidth - 160);
+    const y = Math.random() * (window.innerHeight - 80);
+    btn.style.position = 'fixed';
+    btn.style.left = x + 'px';
+    btn.style.top  = y + 'px';
+    btn.style.zIndex = 999;
+    btn.textContent = phrases[dodgeCount++ % phrases.length];
+}
+
+/* ──────────────────────────────────────────
+   CELEBRATE
+────────────────────────────────────────── */
+function celebrate() {
+    nextScreen('screen-celebration');
+    confetti();
+}
+
+function confetti() {
+    const colors = ['#c8415a','#d4a853','#f0c97a','#ff99ac','#fff'];
+    for (let i = 0; i < 180; i++) {
+        const el = document.createElement('div');
+        Object.assign(el.style, {
+            position: 'fixed',
+            left: Math.random()*100+'vw',
+            top: '-12px',
+            width: Math.random()*8+5+'px',
+            height: Math.random()*8+5+'px',
+            background: colors[Math.floor(Math.random()*colors.length)],
+            borderRadius: Math.random() > 0.5 ? '50%' : '2px',
+            zIndex: 1001,
+            pointerEvents: 'none',
+        });
+        document.body.appendChild(el);
+        el.animate([
+            { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+            { transform: `translateY(105vh) rotate(${Math.random()*720}deg)`, opacity: 0 }
+        ], { duration: Math.random()*2500+2500, easing: 'linear', fill: 'forwards' });
+        setTimeout(() => el.remove(), 5500);
+    }
+}
+
+/* ──────────────────────────────────────────
+   MODAL
+────────────────────────────────────────── */
+function openModal(src, caption) {
+    document.getElementById('modalImg').src = src;
+    document.getElementById('modalCaption').textContent = caption;
+    document.getElementById('photoModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+    document.getElementById('photoModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+document.getElementById('photoModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

@@ -26,9 +26,11 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
-            overflow: hidden;
+            align-items: flex-start;
+            overflow-y: auto;
+            overflow-x: hidden;
             color: var(--cream);
+            padding: 20px 0;
         }
 
         /* ── Starfield ── */
@@ -71,6 +73,9 @@
             max-width: 620px;
             padding: 20px;
             animation: screenIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            min-height: 100vh;
+            align-items: flex-start;
+            padding-top: 40px;
         }
         .screen.active { display: flex; flex-direction: column; align-items: center; }
 
@@ -278,6 +283,7 @@
             position: relative;
             text-align: left;
             min-height: 220px;
+            max-height: none;
         }
         .letter-wrap::before {
             content: '';
@@ -444,16 +450,16 @@
         </div>
         <p style="font-size:2rem; margin-bottom:0.4rem;">🎓</p>
         <h1 class="title">So Proud of You</h1>
-        <div class="subtitle">My Maestra, My Palablab</div>
+        <div class="subtitle">My Maestra, My Heart</div>
 
         <div class="pride-banner">
             <span class="pride-tag">✦ Milestone ✦</span>
-            <p>"You walked into that classroom, and you absolutely nailed it, Demo Teaching done, and done beautifully. So proud of you My MiLuna"</p>
+            <p>"You walked into that classroom, and you absolutely nailed it — Demo Teaching done, and done beautifully."</p>
         </div>
 
-        <p>Watching you prepare — the sleepless nights, the lesson plans, the rehearsals — I may not there watching you teach in front of the children but still I can feel how dedicated you are and how you love teaching those kids... I have never been more proud of anyone in my entire life.</p>
+        <p>Watching you prepare — the sleepless nights, the lesson plans, the rehearsals — and then seeing you stand in front of those students with such grace and confidence... I have never been more proud of anyone in my entire life.</p>
 
-        <p>You are not just my Palablab. You are a real teacher. And you are a real inspiration,. 🌸</p>
+        <p>You are not just my Palablab. You are a real teacher now. And they are lucky to have you. 🌸</p>
 
         <button class="btn" onclick="nextScreen('screen-gallery')">See Our Memories →</button>
     </div>
@@ -472,21 +478,21 @@
         <h1 class="title">Our Moments</h1>
         <div class="subtitle">Every picture tells our story</div>
         <div class="gallery-grid">
-            <div class="photo-card" onclick="openModal('5.jpg', 'Cuteey kaw ngadi Palaablab hehehe 🥺 Akin ka lang!')">
+            <div class="photo-card" onclick="openModal('5.jpg', 'The day you became officially mine 🥺 Akin ka lang!')">
                 <img src="1.jpg" alt="Memory 1">
-                <div class="photo-label">Sooo Serios akoa Palaablaab 💍</div>
+                <div class="photo-label">Officially Mine 💍</div>
             </div>
-            <div class="photo-card" onclick="openModal('2.jpg', 'My proud Maestra, forever beautiful 💖')">
+            <div class="photo-card" onclick="openModal('2.jpg', 'My MiLuuna, forever beautiful 💖')">
                 <img src="2.jpg" alt="Memory 2">
                 <div class="photo-label">My MiLuuna 🌸</div>
             </div>
-            <div class="photo-card" onclick="openModal('3.jpg', 'Sleep sah ang akoa Palablab hehehe Mwuaah mwuaah 😊')">
+            <div class="photo-card" onclick="openModal('3.jpg', 'My proud Maestra — your smile lights up every room 😊')">
                 <img src="3.jpg" alt="Memory 3">
                 <div class="photo-label">My Maestra 🎓</div>
             </div>
-            <div class="photo-card" onclick="openModal('4.jpg', 'Kyuutieeee bahalaa kaw mag reklamo sa mga Pics, I looveee all of it 🥺💕')">
+            <div class="photo-card" onclick="openModal('4.jpg', 'Our first meet-up, the beginning of everything 🥺💕')">
                 <img src="4.jpg" alt="Memory 4">
-                <div class="photo-label">My Palablab 💕</div>
+                <div class="photo-label">First Meet-up 💕</div>
             </div>
         </div>
         <button class="btn btn-gold" onclick="nextScreen('screen-letter')">Read My Letter →</button>
@@ -524,7 +530,7 @@
             <div class="step-dot active"></div>
         </div>
         <p style="font-size:2.2rem; margin-bottom:0.5rem;">🌹</p>
-        <h1 class="title">Will You Be Still be Mine?</h1>
+        <h1 class="title">Will You Be My Valentine?</h1>
         <div class="subtitle">My Palablab, my number one enemy, my everything</div>
         <p>You are the most hardworking, talented, and beautiful person I know. Being yours is my greatest blessing.</p>
         <div class="proposal-area">
@@ -539,7 +545,7 @@
     <div class="card">
         <p class="heart-burst">💖</p>
         <h1 class="title" style="margin-top:0.5rem;">I Knew It!</h1>
-        <div class="subtitle">I looveee you My, Maestra 🎓💕</div>
+        <div class="subtitle">Happy Valentine's Day, Maestra 🎓💕</div>
         <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
              alt="Celebration" class="celebration-gif">
         <p>I love you so much — for every lesson plan, every demo, every late night, and every moment you choose me. Can't wait for our date! 🥰</p>
@@ -569,17 +575,13 @@ const LETTER = `Dearest Palablab,
 
 I want you to know just how incredibly proud I am of you.
 
-Watching you prepare for your demo teaching — the late nights, the nerves, the determination and then hearing good news from your demonstration boost my excitement and how proud I am as your boyfriend, Our aways because we can't give time to each other but still chooses to stay in every difficult situation ... I had no words. Only tears of pride I was trying to hide. 🥺
+Watching you prepare for your demo teaching — the late nights, the nerves, the determination — and then seeing you stand in front of those students with so much heart and confidence... I had no words. Only tears of pride I was trying to hide. 🥺
 
 You were made for this. Teaching is not just something you do — it is who you are. And those students are so lucky to have you walk into their lives.
 
 Beyond all of that, you are still my Palablab. My number one enemy. The one who makes every ordinary day feel like something worth remembering.
 
 The chikas under the moonlight, the dramas we survived, the fights that always somehow brought us closer — I would choose all of it again, a thousand times over.
-
-But You know kinsa pa ang mas proud of you? You're mother cause I know she is. Kakapoy, ka drain nimo, and mga sadness na imoha na feel through this journey, she may not be there to comfort you, pero I know na she's so proud to have a daughter like you.
-
-So don't cry nah ha? Your mama loves you sooo muuch and I know na she is wishing you the best in your careeer and I'm also here to fully support and cheer for you my Love, Mwuaah mwuaah
 
 So, I have a very important question for you...`;
 
@@ -672,6 +674,7 @@ function typeText() {
         if (charIdx < LETTER.length) {
             const ch = LETTER[charIdx++];
             el.innerHTML += ch === '\n' ? '<br>' : ch;
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
             setTimeout(tick, ch === '\n' ? 120 : 38);
         } else {
             cur.style.display = 'none';
